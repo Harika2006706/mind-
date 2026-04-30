@@ -1,0 +1,82 @@
+body {
+  text-align: center;
+  background: #0b132b;
+  color: white;
+  font-family: Arial;
+}
+
+#grid {
+  display: grid;
+  grid-template-columns: repeat(3, 90px);
+  gap: 10px;
+  justify-content: center;
+  margin: 20px;
+}
+
+.card {
+  width: 90px;
+  height: 90px;
+  perspective: 1000px;
+  cursor: pointer;
+}
+
+.inner {
+  width: 100%;
+  height: 100%;
+  transition: transform 0.7s;
+  transform-style: preserve-3d;
+  position: relative;
+}
+
+.card.flipped .inner {
+  transform: rotateY(180deg);
+}
+
+.front, .back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  backface-visibility: hidden;
+  border-radius: 10px;
+}
+
+.front { background: #1c2541; }
+
+.back {
+  background: white;
+  color: black;
+  transform: rotateY(180deg);
+}
+
+/* leaderboard animation */
+.leaderboard-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #1c2541;
+  margin: 6px auto;
+  padding: 10px;
+  width: 260px;
+  border-radius: 10px;
+
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeIn 0.5s forwards;
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+}

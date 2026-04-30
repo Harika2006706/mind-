@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Mind Match Pro</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>🧠 Mind Match Pro</h1>
+
+<div class="name-input">
+  <input id="p1Name" placeholder="Player 1 Name">
+  <input id="p2Name" placeholder="Player 2 Name">
+  <button onclick="startGame()">Start Game</button>
+</div>
+
+<div class="controls">
+  <button onclick="setMode('ai')">🤖 AI</button>
+  <button onclick="setMode('multi')">👥 2 Player</button>
+
+  <button onclick="setAI('aggressive')">😈 Aggressive</button>
+  <button onclick="setAI('defensive')">🛡 Defensive</button>
+  <button onclick="setAI('random')">🎲 Random</button>
+  <button onclick="setAI('adaptive')">🧠 Adaptive</button>
+
+  <button onclick="toggleMusic()">🎵 Music</button>
+</div>
+
+<div id="turn">Turn: -</div>
+
+<div id="grid"></div>
+
+<h3>🏆 Leaderboard</h3>
+<div id="leaderboard"></div>
+
+<audio id="bgMusic" loop src="music.mp3"></audio>
+
+<script src="script.js"></script>
+</body>
+</html>
